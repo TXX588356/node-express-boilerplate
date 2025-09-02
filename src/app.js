@@ -53,6 +53,11 @@ if (config.env === 'production') {
 // v1 api routes
 app.use('/v1', routes);
 
+// root route
+app.get('/', (req, res) => {
+  res.send('Welcome to the homepage!');
+});
+
 // send back a 404 error for any unknown api request
 app.use((req, res, next) => {
   next(new ApiError(httpStatus.NOT_FOUND, 'Not found'));
